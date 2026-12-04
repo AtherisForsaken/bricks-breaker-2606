@@ -82,6 +82,13 @@ void Game::Render() const
 	for (int i = 0; i < bricks.size(); ++i)
 	bricks[i].Draw();
 
+	//win
+	if (bricks.empty())
+	{
+		std::string win = "You Win! press r to play again...";
+		Console::SetCursorPosition((Console::WindowWidth() - win.length()) / 2, Console::WindowHeight() / 2);
+		std::cout << win;
+	}
 	Console::Lock(false);
 }
 
