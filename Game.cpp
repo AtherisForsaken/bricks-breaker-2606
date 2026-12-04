@@ -27,8 +27,8 @@ void Game::Reset()
 		Box brick;
 		brick.width = 10;
 		brick.height = 2;
-		//multiply starting point by width value
-		brick.x_position = i * brick.width;
+		//i times twelve for better spacing maybe
+		brick.x_position = i * 16 ;
 		brick.y_position = 5;
 		brick.doubleThick = true;
 		brick.color = ConsoleColor::DarkGreen;
@@ -89,6 +89,14 @@ void Game::Render() const
 		Console::SetCursorPosition((Console::WindowWidth() - win.length()) / 2, Console::WindowHeight() / 2);
 		std::cout << win;
 	}
+
+	//lose
+	if (ball.y_position >= Console::WindowHeight() - 1)
+	{
+		std::string lose = "You Lose! press r to play again...";
+		Console::SetCursorPosition((Console::WindowWidth() - lose.length()) / 2, Console::WindowHeight() / 2);
+		std::cout << lose;
+	}
 	Console::Lock(false);
 }
 
@@ -125,4 +133,9 @@ void Game::CheckCollision()
 	}
 
 	// TODO #7 - If ball touches bottom of window, pause ball and display (render) defeat text with R to reset
+	if (ball.y_position >= Console::WindowHeight() - 1)
+	{
+		ball.x_velocity = 0;
+		ball.y_velocity = 0;
+	}
 }
